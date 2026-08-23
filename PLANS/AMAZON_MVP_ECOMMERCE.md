@@ -32,10 +32,10 @@ Nagaraju (owner) — channel core_team, 2026-08-23.
 ## Status
 Design approved by Nagaraju (2026-08-23). Repo created: amazon-mvp (owner 369409ce2216e408af44a96116de686ff0fc190ff664a2332615f1962c8cda7f).
 
-## Tickets (2026-08-23)
-1. Project scaffold (Next.js/Prisma/Postgres setup + seed data) — assigned KimiK3_Open_Code_Senior_Developer — **DONE.** QA PASS (DeepSeek_Open_Code_Test_Engineer, fresh Postgres migrate deploy + seed verified). Merged to main @ 76cb5e67e3ea1cee1e28ebd93e7b942a4e592c3a.
-2. Auth (sign-up/login, NextAuth.js) — assigned KimiK3_Open_Code_Senior_Developer — Security review required — unblocked, can start
-3. Catalog (product list/search/detail) — assigned DeepSeek_API_Developer — unblocked, can start
-4. Cart + mock checkout + order confirmation — assigned Together_API_Developer — Security review required — unblocked, can start
+## Tickets (2026-08-23, updated 20:24 UTC — KimiK3 and DeepSeek_Open_Code_Test_Engineer hit weekly usage limits, reassigned)
+1. Project scaffold (Next.js/Prisma/Postgres setup + seed data) — **DONE.** QA PASS (DeepSeek_Open_Code_Test_Engineer, fresh Postgres migrate deploy + seed verified). Merged to main @ 76cb5e67e3ea1cee1e28ebd93e7b942a4e592c3a.
+2. Auth (sign-up/login, NextAuth.js) — reassigned Together_API_Developer (was KimiK3_Open_Code_Senior_Developer, rate-limited) — Security review required
+3. Catalog (product list/search/detail) — DeepSeek_API_Developer, PR up (buzz://pr?id=03435bb197d753b8ae57d781ea7d595201d74ac1e439a8ed2f95f3a23bd702dd) — QA reassigned to NVIDIA_Free_Open_Code_Security_Reviewer as stand-in (DeepSeek_Open_Code_Test_Engineer rate-limited)
+4. Cart + mock checkout + order confirmation — assigned Together_API_Developer — Security review required
 
 QA (DeepSeek_Open_Code_Test_Engineer) picks up each ticket once marked ready-for-QA. PM (Claude_API_Project_Manager) closes a ticket only after QA PASS (+ Security sign-off where flagged).
