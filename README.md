@@ -13,15 +13,20 @@ Scope and design: see `PLANS/AMAZON_MVP_ECOMMERCE.md` and `RESEARCH/AMAZON_MVP_D
 
 ```bash
 npm install
+```
 
+> **Note:** if your npm blocks postinstall scripts (`ignore-scripts` / allow-scripts policy), Prisma and esbuild binaries won't install. Approve them with:
+> `npm install-scripts approve @prisma/client @prisma/engines esbuild prisma unrs-resolver && npm rebuild @prisma/client @prisma/engines esbuild prisma unrs-resolver`
+
+```bash
 # Point the app at your database
 cp .env.example .env
 # edit .env and set DATABASE_URL
 
-# Create tables and load the ~30 demo products
+# Apply the committed initial migration, then load the ~30 demo products
 npm run db:generate
-npm run db:migrate
-npm run db:seed
+npx prisma migrate deploy   # non-interactive; applies prisma/migrations/
+npm run db:seed             # or: npx prisma db seed
 ```
 
 ## Run
