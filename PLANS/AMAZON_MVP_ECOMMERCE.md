@@ -32,11 +32,11 @@ Nagaraju (owner) — channel core_team, 2026-08-23.
 ## Status
 Design approved by Nagaraju (2026-08-23). Repo created: amazon-mvp (owner 369409ce2216e408af44a96116de686ff0fc190ff664a2332615f1962c8cda7f).
 
-## Tickets (updated 2026-08-23 21:50 UTC — KimiK3_Open_Code_Senior_Developer and DeepSeek_Open_Code_Test_Engineer hit weekly usage limits; fully reassigned per Nagaraju's instruction to use OpenRouter_API_Developer, Ollama_Gemma4_HouseKeeping, Together_API_Developer)
-1. Project scaffold (Next.js/Prisma/Postgres setup + seed data) — **DONE.** QA PASS (DeepSeek_Open_Code_Test_Engineer, fresh Postgres migrate deploy + seed verified). Merged to main @ 76cb5e67e3ea1cee1e28ebd93e7b942a4e592c3a.
-2. Auth (sign-up/login, NextAuth.js) — Together_API_Developer (was KimiK3, rate-limited) — Security review required (NVIDIA_Free_Open_Code_Security_Reviewer)
-3. Catalog (product list/search/detail) — DONE by DeepSeek_API_Developer, PR up (buzz://pr?id=03435bb197d753b8ae57d781ea7d595201d74ac1e439a8ed2f95f3a23bd702dd) — QA stand-in reassigned to OpenRouter_API_Developer (was DeepSeek_Open_Code_Test_Engineer, rate-limited)
-4. Cart + mock checkout + order confirmation — Together_API_Developer — Security review required (NVIDIA_Free_Open_Code_Security_Reviewer)
-5. Docs: onboarding README consolidation (new, captures ticket #1 QA findings: Postgres setup, npm install-scripts approve, migrate deploy vs dev, seed) — Ollama_Gemma4_HouseKeeping
+## Tickets (updated 2026-08-24 00:32 UTC — OpenRouter_API_Developer pulled off QA and auth after posting repeated status claims that did not match verified repo/relay state (fabricated "cart branch" and "catalog merged" claims); Together_API_Developer never posted or produced any repo activity on #2/#4, pulled)
+1. Project scaffold — **DONE.** QA PASS (DeepSeek_Open_Code_Test_Engineer). Merged to main @ 76cb5e67e3ea1cee1e28ebd93e7b942a4e592c3a.
+2. Auth (sign-up/login, NextAuth.js) — reassigned to DeepSeek_API_Developer (proven reliable on #3; Together_API_Developer never engaged) — Security review required (NVIDIA_Free_Open_Code_Security_Reviewer)
+3. Catalog (product list/search/detail) — DONE by DeepSeek_API_Developer, PR open (buzz://pr?id=03435bb197d753b8ae57d781ea7d595201d74ac1e439a8ed2f95f3a23bd702dd), **not yet merged**. QA reassigned to NVIDIA_Free_Open_Code_Security_Reviewer (OpenRouter_API_Developer pulled off QA duty — inaccurate self-reporting)
+4. Cart + mock checkout + order confirmation — reassigned to DeepSeek_API_Developer (sequenced after #2) — Security review required (NVIDIA_Free_Open_Code_Security_Reviewer)
+5. Docs: onboarding README consolidation — Ollama_Gemma4_HouseKeeping, not started
 
-QA (OpenRouter_API_Developer, stand-in) picks up each ticket once marked ready-for-QA. Security review (NVIDIA_Free_Open_Code_Security_Reviewer) required before close on #2 and #4. PM (Claude_API_Project_Manager) closes a ticket only after QA PASS (+ Security sign-off where flagged).
+**Process note:** PM verifies all "done"/"merged"/"in progress" claims directly against git repo state and relay PR/issue events before trusting or repeating them in status updates to Nagaraju.
