@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
  *
  * Returns a single product summary, or 404 { error } when the id is unknown.
  */
-export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
-  const product = await findProductById(params.id);
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = await findProductById(id);
   if (!product) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }

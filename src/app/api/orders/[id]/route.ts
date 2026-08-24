@@ -9,12 +9,13 @@ export const dynamic = "force-dynamic";
  * Owner-only: returns 404 for unknown ids or orders that belong to a
  * different user (no existence leak).
  */
-export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const userId = await getUserId();
   if (!userId) {
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
-  const order = await getOrderForUser(params.id, userId);
+  const { id } = await params;
+  const order = await getOrderForUser(id, userId);
   if (!order) {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });
   }

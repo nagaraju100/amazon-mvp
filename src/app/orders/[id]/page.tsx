@@ -6,12 +6,13 @@ import { getUserId } from "@/lib/session";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Order Confirmation | Amazon MVP" };
 
-export default async function OrderConfirmationPage({ params }: { params: { id: string } }) {
+export default async function OrderConfirmationPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const userId = await getUserId();
   if (!userId) {
-    redirect("/login?callbackUrl=/orders/" + params.id);
+    redirect("/login?callbackUrl=/orders/" + id);
   }
-  const order = await getOrderForUser(params.id, userId);
+  const order = await getOrderForUser(id, userId);
   if (!order) {
     notFound();
   }

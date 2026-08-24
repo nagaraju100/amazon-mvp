@@ -8,10 +8,11 @@ export const dynamic = "force-dynamic";
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: { q?: string; category?: string };
+  searchParams: Promise<{ q?: string; category?: string }>;
 }) {
-  const query = searchParams.q?.trim() ?? "";
-  const category = searchParams.category?.trim() ?? "";
+  const resolvedSearchParams = await searchParams;
+  const query = resolvedSearchParams.q?.trim() ?? "";
+  const category = resolvedSearchParams.category?.trim() ?? "";
   const hasFilters = query !== "" || category !== "";
 
   const [products, categories] = await Promise.all([
