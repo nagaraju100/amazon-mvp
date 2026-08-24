@@ -34,8 +34,14 @@ npm run db:seed             # or: npx prisma db seed
 ```bash
 npm run dev      # dev server on http://localhost:3000
 npm run build    # production build
-npm test         # unit tests (vitest)
+npm test         # unit + integration tests (vitest)
 ```
+
+> **Testing:** integration tests for the catalog API routes run against the
+> Postgres in `DATABASE_URL` (loaded from `.env`). When no database is
+> configured they skip automatically, so `npm test` stays green on
+> unit-test-only machines. Run `npm run db:seed` first so the catalog
+> assertions have data to assert on.
 
 ## Project layout
 
@@ -44,5 +50,12 @@ npm test         # unit tests (vitest)
 | `prisma/schema.prisma` | Data model: User, Product, Cart/CartItem, Order/OrderItem |
 | `prisma/seed.ts` | Idempotent seed — upserts the demo catalog (`seed-*` IDs) |
 | `src/lib/products-data.ts` | Seed catalog source of truth (+ unit tests) |
+| `src/lib/products.ts` | Shared catalog queries (list/search/filter, detail, categories) |
+| `src/lib/stock.ts` | Stock-status helpers (+ unit tests) |
 | `src/lib/prisma.ts` | Shared PrismaClient singleton |
-| `src/app/` | Next.js App Router pages and API routes |
+| `src/app/api/products/route.ts` | `GET /api/products` — list, `?category=`, `?search=` |
+| `src/app/api/products/[id]/route.ts` | `GET /api/products/[id]` — product detail (404 on unknown id) |
+| `src/app/page.tsx` | Home — search bar + featured categories |
+| `src/app/search/page.tsx` | Search/category product grid (empty state included) |
+| `src/app/products/[id]/page.tsx` | Product detail page (stock + Add to Cart placeholder) |
+| `src/components/` | SearchBar, ProductCard, AddToCartButton (client components) |
