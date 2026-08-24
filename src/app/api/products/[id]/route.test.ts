@@ -18,7 +18,7 @@ describe.skipIf(!hasDb)("GET /api/products/[id]", () => {
     const first = ((await listRes.json()) as ProductSummary[])[0];
 
     const res = await getProduct(new NextRequest(`http://localhost/api/products/${first.id}`), {
-      params: { id: first.id },
+      params: Promise.resolve({ id: first.id }),
     });
     expect(res.status).toBe(200);
     expect((await res.json()) as ProductSummary).toEqual(first);
@@ -27,7 +27,7 @@ describe.skipIf(!hasDb)("GET /api/products/[id]", () => {
   it("returns 404 for an unknown id", async () => {
     const res = await getProduct(
       new NextRequest("http://localhost/api/products/does-not-exist"),
-      { params: { id: "does-not-exist" } },
+      { params: Promise.resolve({ id: "does-not-exist" }) },
     );
     expect(res.status).toBe(404);
     expect(await res.json()).toHaveProperty("error");
@@ -36,7 +36,7 @@ describe.skipIf(!hasDb)("GET /api/products/[id]", () => {
   it("returns 404 for a UUID-shaped id that is not in the catalog", async () => {
     const res = await getProduct(
       new NextRequest("http://localhost/api/products/11111111-2222-4333-8444-555555555555"),
-      { params: { id: "11111111-2222-4333-8444-555555555555" } },
+      { params: Promise.resolve({ id: "11111111-2222-4333-8444-555555555555" }) },
     );
     expect(res.status).toBe(404);
   });
